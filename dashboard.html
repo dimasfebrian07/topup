@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Dashboard SADIMS</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    body{
+        background:
+        radial-gradient(circle at top left,#0ea5e920,transparent 30%),
+        radial-gradient(circle at bottom right,#2563eb20,transparent 30%),
+        #020617;
+        overflow-x: hidden;
+    }
+
+    .card-hover{
+        transition: .3s ease;
+    }
+
+    .card-hover:hover{
+        transform: translateY(-8px);
+        box-shadow: 0 0 30px #06b6d4aa;
+    }
+
+    .sidebar-link{
+        transition: .3s ease;
+    }
+
+    .sidebar-link:hover{
+        background: rgba(255,255,255,.08);
+        transform: translateX(5px);
+    }
+
+    .glass{
+        background: rgba(15,23,42,.7);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255,255,255,.08);
+    }
+</style>
+
+</head>
+
+<body class="text-white min-h-screen">
+
+<div class="flex">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 h-screen sticky top-0 glass p-6 flex flex-col justify-between">
+
+        <div>
+
+            <h1 class="text-4xl font-black text-cyan-400 mb-10">
+                💰 SADIMS
+            </h1>
+
+            <nav class="space-y-3">
+
+                <a href="#"
+                class="sidebar-link flex items-center gap-3 px-5 py-4 rounded-2xl bg-cyan-500/20 border border-cyan-400/20">
+                    🎮 Dashboard
+                </a>
+
+                <a href="topup.html"
+                class="sidebar-link flex items-center gap-3 px-5 py-4 rounded-2xl">
+                    💎 Top Up
+                </a>
+
+                <a href="harga.html"
+                class="sidebar-link flex items-center gap-3 px-5 py-4 rounded-2xl">
+                    💰 Harga
+                </a>
+
+                <a href="#"
+                class="sidebar-link flex items-center gap-3 px-5 py-4 rounded-2xl">
+                    📜 Riwayat
+                </a>
+
+                <a href="#"
+                class="sidebar-link flex items-center gap-3 px-5 py-4 rounded-2xl">
+                    ⚙️ Pengaturan
+                </a>
+
+            </nav>
+
+        </div>
+
+        <button
+        onclick="logout()"
+        class="bg-red-500 hover:bg-red-400 transition py-4 rounded-2xl font-bold">
+            Logout
+        </button>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="flex-1 p-10">
+
+        <!-- TOP -->
+        <div class="flex justify-between items-start gap-8 flex-wrap">
+
+            <!-- WELCOME -->
+            <div>
+
+                <h1 class="text-6xl font-black mb-3">
+                    Selamat Datang 👋
+                </h1>
+
+                <p class="text-gray-400 text-lg">
+                    Kelola akun topup kamu dengan mudah.
+                </p>
+
+            </div>
+
+            <!-- PROFILE -->
+            <div class="glass rounded-3xl p-4 flex items-center gap-4 min-w-[220px]">
+
+                <img
+                src="https://i.pravatar.cc/100"
+                class="w-16 h-16 rounded-full border-2 border-cyan-400">
+
+                <div>
+                    <h2 class="font-bold text-xl">Dimas</h2>
+                    <p class="text-gray-400">Member Gold</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MENU -->
+        <div class="mt-14">
+
+            <h2 class="text-4xl font-black mb-8">
+                Menu Utama
+            </h2>
+
+            <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-6">
+
+                <!-- CARD -->
+                <a href="topup.html"
+                class="glass rounded-3xl p-8 card-hover">
+
+                    <div class="text-5xl mb-5">
+                        🎮
+                    </div>
+
+                    <h3 class="text-3xl font-black mb-3">
+                        Top Up
+                    </h3>
+
+                    <p class="text-gray-400">
+                        Isi diamond game favoritmu cepat dan aman.
+                    </p>
+
+                </a>
+
+                <!-- CARD -->
+                <a href="harga.html"
+                class="glass rounded-3xl p-8 card-hover">
+
+                    <div class="text-5xl mb-5">
+                        💎
+                    </div>
+
+                    <h3 class="text-3xl font-black mb-3">
+                        Harga
+                    </h3>
+
+                    <p class="text-gray-400">
+                        Cek daftar harga terbaru dan promo menarik.
+                    </p>
+
+                </a>
+
+                <!-- CARD -->
+                <a href="#"
+                class="glass rounded-3xl p-8 card-hover">
+
+                    <div class="text-5xl mb-5">
+                        📜
+                    </div>
+
+                    <h3 class="text-3xl font-black mb-3">
+                        Riwayat
+                    </h3>
+
+                    <p class="text-gray-400">
+                        Semua transaksi akun kamu ada di sini.
+                    </p>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- STATS -->
+        <div class="grid lg:grid-cols-3 gap-6 mt-14">
+
+            <!-- SALDO -->
+            <div class="glass rounded-3xl p-8">
+
+                <p class="text-gray-400 mb-3">
+                    Saldo
+                </p>
+
+                <h2 id="saldo"
+                class="text-5xl font-black text-cyan-400">
+                    Rp120K
+                </h2>
+
+            </div>
+
+            <!-- TRANSAKSI -->
+            <div class="glass rounded-3xl p-8">
+
+                <p class="text-gray-400 mb-3">
+                    Total Transaksi
+                </p>
+
+                <h2 class="text-5xl font-black text-cyan-400">
+                    12
+                </h2>
+
+            </div>
+
+            <!-- CHART -->
+            <div class="glass rounded-3xl p-8">
+
+                <h2 class="text-3xl font-black mb-6">
+                    Statistik
+                </h2>
+
+                <canvas id="chart"></canvas>
+
+            </div>
+
+        </div>
+
+        <!-- ACTIVITY -->
+        <div class="glass rounded-3xl p-8 mt-14">
+
+            <h2 class="text-4xl font-black mb-8">
+                Aktivitas Terbaru
+            </h2>
+
+            <div class="space-y-4">
+
+                <div class="bg-white/5 p-5 rounded-2xl">
+                    🎮 Top up Mobile Legends - Rp20.000
+                </div>
+
+                <div class="bg-white/5 p-5 rounded-2xl">
+                    💎 Top up Free Fire - Rp50.000
+                </div>
+
+                <div class="bg-white/5 p-5 rounded-2xl">
+                    ✅ Login berhasil
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+function logout(){
+    alert("Logout berhasil!");
+    window.location.href = "login.html";
+}
+
+const ctx = document.getElementById('chart');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['Sen','Sel','Rab','Kam','Jum','Sab'],
+        datasets: [{
+            label: 'Transaksi',
+            data: [12,19,8,15,22,30],
+            borderColor: '#22d3ee',
+            backgroundColor: 'rgba(34,211,238,.2)',
+            tension: .4,
+            fill: true
+        }]
+    },
+
+    options: {
+        plugins: {
+            legend: {
+                labels: {
+                    color: 'white'
+                }
+            }
+        },
+
+        scales: {
+            x: {
+                ticks: {
+                    color: 'white'
+                }
+            },
+
+            y: {
+                ticks: {
+                    color: 'white'
+                }
+            }
+        }
+    }
+});
+
+
+// fake saldo realtime
+let saldo = 120000;
+
+setInterval(() => {
+
+    saldo += Math.floor(Math.random() * 1000);
+
+    document.getElementById("saldo").innerText =
+    "Rp" + saldo.toLocaleString("id-ID");
+
+}, 3000);
+</script> 
+
+<!-- TOAST -->
+<div id="toast"
+style="
+display:none;
+position:fixed;
+top:20px;
+right:20px;
+background:#06b6d4;
+color:white;
+padding:16px 28px;
+border-radius:20px;
+font-size:18px;
+font-weight:bold;
+z-index:999999;
+box-shadow:0 0 30px #06b6d4;
+">
+Top up berhasil!
+</div>
+
+<script>
+function showToast(text){
+    const toast = document.getElementById("toast");
+
+    toast.innerText = text;
+
+    toast.style.display = "block";
+
+    setTimeout(() => {
+        toast.style.display = "none";
+    }, 10000);
+}
+showToast("Toast berhasil 😭🔥");
+</script>

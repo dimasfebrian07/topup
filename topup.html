@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <title>Top Up Game</title>
+</head>
+
+<body class="bg-[#0b1120] text-white font-sans">
+
+  <!-- HEADER -->
+  <header class="border-b border-white/10 p-6">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+
+      <h1 class="text-3xl font-black text-cyan-400">
+        💰 SADIMS TOPUP 💰
+      </h1>
+
+      <a href="index.html">
+        <button class="bg-cyan-500 hover:bg-cyan-400 transition px-5 py-2 rounded-xl font-bold text-black">
+          Kembali
+        </button>
+      </a>
+
+    </div>
+  </header>
+
+  <!-- FORM -->
+  <section class="max-w-3xl mx-auto px-6 py-20">
+
+    <div class="bg-[#111827] border border-white/10 rounded-[35px] p-10">
+
+      <h2 class="text-5xl font-black mb-4">
+        Top Up Game
+      </h2>
+
+      <p class="text-gray-400 mb-10">
+        Isi data dengan benar sebelum melakukan pembayaran.
+      </p>
+
+      <!-- USER ID -->
+      <div class="mb-6">
+        <label class="block mb-3 text-lg font-semibold">
+          User ID
+        </label>
+
+        <input
+          type="text"
+          placeholder="Masukkan User ID"
+          class="w-full bg-[#1f2937] border border-white/10 rounded-2xl p-4 outline-none focus:border-cyan-400"
+        >
+      </div>
+
+      <!-- SERVER -->
+      <div class="mb-6">
+        <label class="block mb-3 text-lg font-semibold">
+          Server ID
+        </label>
+
+        <input
+          type="text"
+          placeholder="Masukkan Server ID"
+          class="w-full bg-[#1f2937] border border-white/10 rounded-2xl p-4 outline-none focus:border-cyan-400"
+        >
+      </div>
+
+      <!-- GAME -->
+      <div class="mb-6">
+        <label class="block mb-3 text-lg font-semibold">
+          Pilih Game
+        </label>
+
+        <select
+          class="w-full bg-[#1f2937] border border-white/10 rounded-2xl p-4 outline-none focus:border-cyan-400"
+        >
+          <option>Mobile Legends</option>
+          <option>Free Fire</option>
+          <option>PUBG Mobile</option>
+          <option>Valorant</option>
+        </select>
+      </div>
+
+      <!-- NOMINAL -->
+      <div class="mb-6">
+        <label class="block mb-3 text-lg font-semibold">
+          Pilih Nominal
+        </label>
+
+        <select
+          class="w-full bg-[#1f2937] border border-white/10 rounded-2xl p-4 outline-none focus:border-cyan-400"
+        >
+          <option>86 Diamond - Rp20.000</option>
+          <option>172 Diamond - Rp40.000</option>
+          <option>257 Diamond - Rp60.000</option>
+        </select>
+      </div>
+
+      <!-- PAYMENT -->
+      <div class="mb-10">
+        <label class="block mb-3 text-lg font-semibold">
+          Metode Pembayaran
+        </label>
+
+        <select
+          class="w-full bg-[#1f2937] border border-white/10 rounded-2xl p-4 outline-none focus:border-cyan-400"
+        >
+          <option>QRIS</option>
+          <option>DANA</option>
+          <option>OVO</option>
+          <option>GoPay</option>
+          <option>Transfer Bank</option>
+        </select>
+      </div>
+
+      <!-- BUTTON -->
+      <button
+        onclick="bayar()"
+        class="w-full bg-cyan-500 hover:bg-cyan-400 transition py-5 rounded-2xl text-black text-xl font-black"
+      >
+        Bayar Sekarang
+      </button>
+
+    </div>
+
+  </section>
+
+  <script>
+    function bayar() {
+      alert('Top Up Berhasil Diproses!');
+    }
+  </script>
+
+</body>
+</html>
